@@ -1,8 +1,9 @@
+
 import React, { useState, useEffect } from 'react';
 import { getOrders, getPayers } from '../services/apiService';
-// FIX: Import the View type to ensure type safety for navigation.
 import type { Order, Payer, View } from '../types';
 import { Spinner, TruckIcon } from './icons';
+import { getStatusClasses } from '../utils/helpers';
 
 // Статусы, которые считаются "в работе"
 const IN_PROGRESS_STATUSES_KEYWORDS = [
@@ -15,27 +16,6 @@ const IN_PROGRESS_STATUSES_KEYWORDS = [
     'готово к отгрузке',
 ];
 
-// Функция скопирована из App.tsx, чтобы избежать циклических зависимостей
-const getStatusClasses = (status: string): string => {
-    const lowerStatus = status.toLowerCase();
-    
-    if (lowerStatus.includes('отказан') || lowerStatus.includes('отменен') || lowerStatus.includes('отменён')) {
-        // "Отменен" / "Отказан" - красный
-        return 'bg-red-100 text-red-800';
-    }
-    if (lowerStatus.includes('комплектуется') || lowerStatus.includes('резерв')) {
-        // "Комплектуется" / "Резерв" - оранжевый
-        return 'bg-orange-100 text-orange-800';
-    }
-    if (lowerStatus.includes('доставлен') || lowerStatus.includes('выполнен') || lowerStatus.includes('completed')) {
-        // "Доставлен" / "Выполнен" - голубой
-        return 'bg-blue-100 text-blue-800';
-    }
-    // Любой другой активный статус - зеленый
-    return 'bg-green-100 text-green-800';
-};
-
-// FIX: Update the onNavigate prop to use the specific View type instead of a generic string.
 const DeliveryBoardComponent = ({ onNavigate }: { onNavigate: (view: View) => void }) => {
     const [deliveries, setDeliveries] = useState<Order[]>([]);
     const [isLoading, setIsLoading] = useState(true);

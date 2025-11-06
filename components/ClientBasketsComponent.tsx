@@ -1,8 +1,9 @@
+
 import React, { useState, useMemo } from 'react';
-// FIX: Import the View type to ensure type safety for navigation.
 import type { ClientBasket, Part, PartGroupType, SupplierConfig, View } from '../types';
 import { ChevronIcon, TrashIcon, UsersIcon, PhoneIcon, EyeIcon, EyeSlashIcon, RefreshIcon, Spinner } from './icons';
-import { PartGroup, PartsListHeader } from '../App';
+import { PartGroup } from './PartGroup';
+import { PartsListHeader } from './PartsListComponent';
 import { searchParts } from '../services/apiService';
 import { DEFAULT_DELIVERY_KEY } from '../constants';
 
@@ -12,7 +13,6 @@ interface ClientBasketsProps {
     onDelete: (id: string) => void;
     onUpdate: (updatedBasket: ClientBasket) => void;
     onLoad: (basket: ClientBasket) => void;
-    // FIX: Update the onNavigate prop to use the specific View type instead of a generic string.
     onNavigate: (view: View) => void;
     supplierConfigs: SupplierConfig[];
     calculateSellingPrice: (price: number | string) => number;

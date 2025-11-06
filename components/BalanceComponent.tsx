@@ -1,13 +1,9 @@
+
 import React, { useState, useEffect, useMemo } from 'react';
 import { getBalance, getRosskoSettlements, getSupplierConfigs } from '../services/apiService';
 import type { Balance, RosskoSettlementsResult, SupplierConfig, RosskoCustomer, RosskoDocument } from '../types';
 import { Spinner, ChevronIcon, UsersIcon, DocumentIcon } from './icons';
-
-const formatPrice = (price: string | number) => {
-  const num = typeof price === 'string' ? parseFloat(price) : price;
-  if (isNaN(num)) return price;
-  return num.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-};
+import { formatPrice } from '../utils/formatters';
 
 const formatDate = (dateStr: string) => {
     const date = new Date(dateStr);
